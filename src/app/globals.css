@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Outfit:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --bg-color: #07090f;
+  --panel-bg: rgba(8, 16, 28, 0.75);
+  --panel-border: rgba(0, 200, 150, 0.22);
+  --primary: #00c896;
+  --secondary: #ff4757;
+  --text: #ddeeff;
+  --text-muted: #6a7d96;
+  --accent: #ffd700;
+  --accent2: #9b5de5;
+  --card-bg: #0b1220;
+  --card-border: rgba(255, 215, 0, 0.3);
+  --glow-primary: rgba(0, 200, 150, 0.45);
+  --glow-accent: rgba(255, 215, 0, 0.45);
+  --glow-secondary: rgba(255, 71, 87, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-color);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(0, 200, 150, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(155, 93, 229, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 71, 87, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Subtle grid texture overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 200, 150, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 150, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Glass Panel ── */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  background: linear-gradient(135deg, #00c896 0%, #009e75 100%);
+  color: #020e08;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 20px rgba(0, 200, 150, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+  border-radius: inherit;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(0, 200, 150, 0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--accent);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 215, 0, 0.15);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+  color: var(--accent);
+}
+
+/* ── Inputs ── */
+input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 200, 150, 0.2);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.12);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* ── Keyframes ── */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-glow {
+  0%   { text-shadow: 0 0 10px var(--glow-primary), 0 0 30px var(--glow-primary); }
+  50%  { text-shadow: 0 0 20px var(--glow-primary), 0 0 60px var(--glow-primary), 0 0 80px rgba(0,200,150,0.3); }
+  100% { text-shadow: 0 0 10px var(--glow-primary), 0 0 30px var(--glow-primary); }
+}
+
+@keyframes cardShuffle {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  25%  { transform: translate(-110px, -25px) rotate(-18deg) scale(1.1); }
+  50%  { transform: translate(0, -55px) rotate(0deg) scale(1.18); }
+  75%  { transform: translate(110px, -25px) rotate(18deg) scale(1.1); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes titleReveal {
+  0%   { opacity: 0; transform: scale(0.8) translateY(30px); filter: blur(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes bgFade {
+  0%   { opacity: 0; transform: scale(0.6) translate(var(--tx1), var(--ty1)); }
+  30%  { opacity: 0.7; }
+  70%  { opacity: 0.7; }
+  100% { opacity: 0; transform: scale(1.2) translate(var(--tx3), var(--ty3)); }
+}
+
+@keyframes epicVictory {
+  0%   { transform: scale(0.4); opacity: 0; filter: drop-shadow(0 0 0px var(--accent)); }
+  20%  { transform: scale(1.25); opacity: 1; filter: drop-shadow(0 0 60px var(--accent)); }
+  40%  { transform: scale(0.9); }
+  60%  { transform: scale(1.12); filter: drop-shadow(0 0 120px #ffea00); }
+  80%  { transform: scale(0.97); }
+  100% { transform: scale(1);  filter: drop-shadow(0 0 50px #ffd700); }
+}
+
+@keyframes wobble {
+  0%   { transform: rotate(-1.5deg) translateY(0); }
+  50%  { transform: rotate(1.5deg) translateY(-3px); }
+  100% { transform: rotate(-1.5deg) translateY(0); }
+}
+
+@keyframes pulseHeartbeat {
+  0%   { transform: scale(1);    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5); }
+  50%  { transform: scale(1.08); box-shadow: 0 0 45px rgba(255, 71, 87, 1); }
+  100% { transform: scale(1);    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5); }
+}
+
+@keyframes explodeCard {
+  0%   { transform: scale(1); filter: brightness(1) sepia(0); opacity: 1; }
+  30%  { transform: scale(1.18) rotate(-12deg); filter: brightness(1.8) sepia(1) hue-rotate(-40deg); opacity: 0.85; }
+  100% { transform: scale(0.15) rotate(25deg); filter: brightness(0); opacity: 0; }
+}
+
+@keyframes attackImpact {
+  0%   { transform: scale(1); filter: brightness(1); }
+  40%  { transform: scale(0.88); filter: brightness(2.5) saturate(2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes fusionFlash {
+  0%   { opacity: 0; transform: scale(0.8); }
+  20%  { opacity: 1; transform: scale(1.05); }
+  60%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes arenaFlash {
+  0%   { background: rgba(255, 71, 87, 0); }
+  30%  { background: rgba(255, 71, 87, 0.12); }
+  100% { background: rgba(255, 71, 87, 0); }
+}
+
+@keyframes fusionPulse {
+  0%   { filter: brightness(1.1) drop-shadow(0 0 8px rgba(255,215,0,0.5)); transform: scale(1) rotate(-1.2deg); }
+  50%  { filter: brightness(2.4) drop-shadow(0 0 32px rgba(255,215,0,1)) drop-shadow(0 0 65px rgba(255,120,0,0.9)); transform: scale(1.12) rotate(1.2deg); }
+  100% { filter: brightness(1.1) drop-shadow(0 0 8px rgba(255,215,0,0.5)); transform: scale(1) rotate(-1.2deg); }
+}
+
+@keyframes fusionBannerAnim {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(14px) scale(0.7);  }
+  18%  { opacity: 1; transform: translateX(-50%) translateY(0px)  scale(1.08); }
+  80%  { opacity: 1; transform: translateX(-50%) translateY(0px)  scale(1);    }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.88); }
+}
+
+/* ── Utility Classes ── */
+.text-center     { text-align: center; }
+.mt-4            { margin-top: 1rem; }
+.mb-4            { margin-bottom: 1rem; }
+.mt-8            { margin-top: 2rem; }
+.mb-8            { margin-bottom: 2rem; }
+.flex            { display: flex; }
+.flex-col        { flex-direction: column; }
+.items-center    { align-items: center; }
+.justify-center  { justify-content: center; }
+.gap-4           { gap: 1rem; }
+.gap-6           { gap: 1.5rem; }
+.gap-8           { gap: 2rem; }
+.min-h-screen    { min-height: 100vh; }
+.w-full          { width: 100%; }
+.max-w-md        { max-width: 28rem; margin: 0 auto; }
+.max-w-4xl       { max-width: 56rem; margin: 0 auto; }
+.p-8             { padding: 2rem; }
+
+/* ── Page Layout ── */
+.page-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ── Hero Title ── */
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 30%, #ffe066 60%, #ffd700 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleReveal 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards, shimmer 4s linear infinite;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  filter: drop-shadow(0 2px 12px rgba(255, 200, 0, 0.4));
+}
+
+/* ── Forms ── */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Cards Grid (Manage page) ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+/* ── Playing Card Base ── */
+.playing-card {
+  position: relative;
+  background: linear-gradient(160deg, #111e2e 0%, #0a1320 60%, #0d1a2a 100%);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 215, 0, 0.07);
+}
+
+.playing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,215,0,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.playing-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(255, 215, 0, 0.7);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(255, 215, 0, 0.25),
+    inset 0 1px 0 rgba(255, 215, 0, 0.1);
+}
+
+.card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.playing-card:hover .card-image {
+  transform: scale(1.08);
+}
+
+.card-content {
+  padding: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.stat.atk .stat-value { color: var(--secondary); text-shadow: 0 0 10px var(--glow-secondary); }
+.stat.def .stat-value { color: var(--primary);   text-shadow: 0 0 10px var(--glow-primary); }
+
+/* ── Deck / Shuffle Card ── */
+.deck-container {
+  position: relative;
+  width: 200px;
+  height: 280px;
+  margin: 0 auto;
+}
+
+.shuffle-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #0f1e30 0%, #0a1220 100%);
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  border-radius: 14px;
+  box-shadow:
+    0 0 30px rgba(255, 215, 0, 0.1),
+    inset 0 1px 0 rgba(255,215,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.shuffle-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 8px;
+}
+
+.shuffle-card::after {
+  content: "CP";
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(255,215,0,0.35), rgba(255,200,0,0.1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animation Utility Classes ── */
+.anim-wobble {
+  animation: wobble 2.5s infinite ease-in-out;
+}
+
+.anim-epic-win {
+  font-family: 'Cinzel Decorative', serif;
+  animation: epicVictory 2.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  color: var(--accent);
+  text-shadow:
+    0 0 20px rgba(255, 215, 0, 0.9),
+    0 0 60px rgba(255, 200, 0, 0.6),
+    0 0 100px rgba(255, 170, 0, 0.4);
+}
+
+.anim-pulse {
+  animation: pulseHeartbeat 0.9s infinite ease-in-out !important;
+}
+
+.anim-explode {
+  animation: explodeCard 0.6s forwards cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.anim-impact {
+  animation: attackImpact 0.4s ease-out;
+}
+
+.anim-fusion-card {
+  animation: fusionPulse 0.38s infinite ease-in-out !important;
+  position: relative;
+  z-index: 10;
+}
+
+.anim-fusion-banner {
+  position: absolute;
+  top: -1.6rem;
+  left: 50%;
+  animation: fusionBannerAnim 1.2s ease-in-out forwards;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 18px rgba(255,215,0,1), 0 0 40px rgba(255,140,0,0.8);
+  letter-spacing: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ── Menu Background Cards ── */
+.menu-bg-card {
+  position: absolute;
+  width: 150px;
+  height: 210px;
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 0 15px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  transition: opacity 1.5s ease-in-out, transform 10s linear;
+}
